@@ -108,6 +108,8 @@ const CV = {
     phone: "+995 595 88 78 92"
   },
   location: "Tbilisi, Georgia",
+  born: "Jan 12, 1997",
+  languages: ["Georgian", "English"],
   experience: [
     { title: "Logistics Operations & Data Reporting Specialist", org: "Zooplus SE · Pallet Management", date: "Apr 2022 – Present", now: true,
       points: ["Pallet management across multiple suppliers", "Weekly pallet accounting and reporting",
@@ -159,7 +161,8 @@ btns.append(
   h("a", { class: "btn main", href: "mailto:" + CV.links.email, text: "Get in touch" }),
   h("a", { class: "btn", href: CV.links.github, ...ext, text: "GitHub" }),
   h("a", { class: "btn", href: CV.links.linkedin, ...ext, text: "LinkedIn" }),
-  h("a", { class: "btn", href: CV.links.kaggle, ...ext, text: "Kaggle" })
+  h("a", { class: "btn", href: CV.links.kaggle, ...ext, text: "Kaggle" }),
+  h("a", { class: "btn", href: "Giorgi_Beridze_CV_EN.pdf", download: "", text: "Download CV" })
 );
 
 // typewriter for the role line
