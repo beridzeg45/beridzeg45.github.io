@@ -1,0 +1,33 @@
+name: Build CV PDF
+
+on:
+  push:
+    paths:
+      - index.html
+      - make_pdf.py
+  workflow_dispatch:   # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install reportlab json5
+
+      - run: python make_pdf.py
+
+      - name: Commit the new PDF
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add Giorgi_Beridze_CV_EN.pdf
+          git diff --staged --quiet || git commit -m "Update CV PDF"
+          git push
